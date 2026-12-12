@@ -4,7 +4,7 @@ LiteEmu is a Windows desktop front end for running an Android-x86 virtual machin
 
 ## Windows installer
 
-The GitHub Actions workflow produces two separate artifacts:
+The GitHub Actions workflow (`.github/workflows/build-windows.yml`) produces two separate artifacts:
 
 - `LiteEmu-Windows-Installer`: a Windows setup wizard. It lets you choose the installation folder, creates Start Menu shortcuts, optionally creates a desktop shortcut, and registers an uninstaller.
 - `LiteEmu-portable-x64`: the portable application executable.
