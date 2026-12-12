@@ -1,0 +1,70 @@
+name: Build LiteEmu Windows EXE and installer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liteemu-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Download official Android Platform Tools for embedding
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path tools | Out-Null
+          Invoke-WebRequest -Uri 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile 'tools/platform-tools.zip'
+          if (!(Test-Path 'tools/platform-tools.zip')) { throw 'ADB package download failed.' }
+          if ((Get-Item 'tools/platform-tools.zip').Length -lt 1000000) { throw 'ADB package download is unexpectedly small.' }
+
+      - name: Publish self-contained Windows EXE
+        run: dotnet publish LiteEmu.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+
+      - name: Verify published EXE
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'out/LiteEmu.exe')) { throw 'LiteEmu.exe was not produced.' }
+          if ((Get-Item 'out/LiteEmu.exe').Length -lt 1000000) { throw 'Published EXE is unexpectedly small.' }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build selectable Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
+          & $iscc 'LiteEmu.iss'
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE" }
+          if (!(Test-Path 'installer-out/LiteEmu-Setup-1.1.0-x64.exe')) { throw 'Installer was not produced.' }
+
+      - name: Upload portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiteEmu-portable-x64
+          path: out/LiteEmu.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Windows setup installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiteEmu-Windows-Installer
+          path: installer-out/LiteEmu-Setup-1.1.0-x64.exe
+          if-no-files-found: error
+          retention-days: 14
