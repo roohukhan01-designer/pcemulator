@@ -1,0 +1,163 @@
+<UserControl x:Class="LiteEmu.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+      <TextBlock Text="About" Style="{StaticResource H1}"/>
+      <TextBlock Text="Product information, publisher and support." Style="{StaticResource Sub}"/>
+
+      <Border Style="{StaticResource Hero}">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Width="72" Height="72" CornerRadius="20" Background="{StaticResource AccentGradient}" Margin="0,0,22,0" VerticalAlignment="Center">
+            <TextBlock Text="L" FontSize="44" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="LiteEmu" FontSize="30" FontWeight="Bold"/>
+            <TextBlock Text="Android for Windows, simply set up and lightweight." Foreground="#B4BFDA" Margin="0,4,0,12"/>
+            <StackPanel Orientation="Horizontal">
+              <Border Style="{StaticResource Chip}"><TextBlock x:Name="VersionChip" Text="Version" FontSize="11"/></Border>
+              <Border Style="{StaticResource Chip}"><TextBlock Text="Windows 10 / 11  ·  64-bit" FontSize="11"/></Border>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+              <Border Width="40" Height="40" CornerRadius="12" Background="#1A2238" BorderBrush="#2B3A6B" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#8FA8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Publisher" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Text="The person behind LiteEmu" Style="{StaticResource Lbl}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <TextBlock Text="Roohu Khan" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock Text="Creator, developer and publisher" Foreground="{StaticResource Muted}" Margin="0,3,0,14"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#B4BFDA"
+                       Text="LiteEmu is designed and built by Roohu Khan, with a focus on a clean experience and good performance on everyday PCs."/>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+              <Border Width="40" Height="40" CornerRadius="12" Background="#1A2238" BorderBrush="#2B3A6B" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                <TextBlock Text="&#xE715;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#8FA8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Support" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Text="Questions, feedback or issues" Style="{StaticResource Lbl}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <TextBlock Text="rk.roohukhan@gmail.com" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#B4BFDA" Margin="0,0,0,14"
+                       Text="Write to us any time. For problems, please attach the file from Settings, Export diagnostics."/>
+            <WrapPanel>
+              <Button Content="Send email" Style="{StaticResource Accent}" Click="Mail_Click"/>
+              <Button Content="Copy address" Click="Copy_Click"/>
+            </WrapPanel>
+            <TextBlock x:Name="CopyNote" Style="{StaticResource Lbl}" Margin="0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+              <Border Width="40" Height="40" CornerRadius="12" Background="#1A2238" BorderBrush="#2B3A6B" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#8FA8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Product details" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Text="What is installed on this PC" Style="{StaticResource Lbl}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Version" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="" x:Name="VersionText" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Platform" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="Windows x64" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Engine" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="QEMU virtual machine" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Android base" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="Android-x86 9.0 (Pie)" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Data folder" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="" x:Name="DataText" TextWrapping="Wrap"/>
+            </Grid>
+
+          <Button Content="Open data folder" HorizontalAlignment="Left" Margin="0,4,0,0" Click="Folder_Click"/>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+              <Border Width="40" Height="40" CornerRadius="12" Background="#1A2238" BorderBrush="#2B3A6B" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                <TextBlock Text="&#xE71B;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#8FA8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Credits and licences" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Text="Built on open technology" Style="{StaticResource Lbl}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="QEMU" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="Open-source machine emulator, GNU GPL v2" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Android-x86" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="Android port for PC hardware, Apache 2.0 and GPL" TextWrapping="Wrap"/>
+            </Grid>
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="ADB" Foreground="{StaticResource Muted}"/>
+              <TextBlock Grid.Column="1" Text="Android Debug Bridge, part of Google's platform-tools" TextWrapping="Wrap"/>
+            </Grid>
+
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+              <Border Width="40" Height="40" CornerRadius="12" Background="#1A2238" BorderBrush="#2B3A6B" BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#8FA8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Legal" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Text="Please read" Style="{StaticResource Lbl}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </StackPanel>
+          <TextBlock TextWrapping="Wrap" LineHeight="20" Foreground="#B4BFDA"
+                     Text="LiteEmu is an independent product and is not affiliated with or endorsed by Google, BlueStacks, QEMU or the Android-x86 project. Android is a trademark of Google LLC. All other names belong to their owners. Please install only apps you are allowed to use."/>
+          <TextBlock Text="© 2026 Roohu Khan. All rights reserved." Style="{StaticResource Lbl}" Margin="0,14,0,0"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
