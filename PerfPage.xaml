@@ -1,0 +1,71 @@
+<UserControl x:Class="LiteEmu.PerfPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <TextBlock Text="Performance" Style="{StaticResource H1}"/>
+        <TextBlock Text="Live usage and one-click speed tweaks." Style="{StaticResource Sub}"/>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <DockPanel>
+            <TextBlock x:Name="CpuText" DockPanel.Dock="Right" Text="0%" FontWeight="Bold" Foreground="#8FA8FF"/>
+            <TextBlock Text="Emulator CPU" FontWeight="SemiBold"/>
+          </DockPanel>
+          <ProgressBar x:Name="CpuBar" Maximum="100" Margin="0,8,0,20"/>
+          <DockPanel>
+            <TextBlock x:Name="RamText" DockPanel.Dock="Right" Text="0 MB" FontWeight="Bold" Foreground="#8FA8FF"/>
+            <TextBlock Text="Emulator RAM" FontWeight="SemiBold"/>
+          </DockPanel>
+          <ProgressBar x:Name="RamBar" Maximum="100" Margin="0,8,0,20"/>
+          <TextBlock Text="RUNNING INSTANCES" Style="{StaticResource Eyebrow}" Margin="0,0,0,8"/>
+          <ListBox x:Name="VmList" MaxHeight="160"/>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Make it faster" Style="{StaticResource H2}"/>
+          <WrapPanel>
+            <Button Content="⚡  Speed tweaks ON" Style="{StaticResource Accent}" Click="Tweak_Click"/>
+            <Button Content="Undo tweaks" Click="Undo_Click"/>
+            <Button Content="🧹  Close background apps" Click="KillBg_Click"/>
+          </WrapPanel>
+          <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,0,0,14"
+                     Text="Speed tweaks turn off Android animations and close background apps. It feels faster on weak PCs."/>
+          <CheckBox x:Name="BoostBox" Content="Give the emulator higher priority in Windows" Click="Boost_Click"/>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Tips for weak PCs" Style="{StaticResource H2}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBlock Text="🐢" Width="26" FontSize="15"/>
+              <TextBlock Text="Use the Low-end preset (2 cores, 1.5 GB RAM)." TextWrapping="Wrap" MaxWidth="560" LineHeight="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBlock Text="⚡" Width="26" FontSize="15"/>
+              <TextBlock Text="Turn on Fast start, so Android opens in seconds." TextWrapping="Wrap" MaxWidth="560" LineHeight="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBlock Text="🪶" Width="26" FontSize="15"/>
+              <TextBlock Text="Use a light Android image like Android-x86 9.0." TextWrapping="Wrap" MaxWidth="560" LineHeight="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBlock Text="🛡" Width="26" FontSize="15"/>
+              <TextBlock Text="Keep virtualization ON in BIOS, and Windows Hypervisor Platform ON." TextWrapping="Wrap" MaxWidth="560" LineHeight="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBlock Text="🧹" Width="26" FontSize="15"/>
+              <TextBlock Text="Close Chrome and other heavy apps while you play." TextWrapping="Wrap" MaxWidth="560" LineHeight="20"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBlock Text="🖥" Width="26" FontSize="15"/>
+              <TextBlock Text="Use a smaller screen size (960 x 540) in instance settings." TextWrapping="Wrap" MaxWidth="560" LineHeight="20"/>
+            </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
